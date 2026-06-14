@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Sokoban 3D — Gudang Senja</title>
+  <meta name="description" content="Teka-teki Sokoban 3D dengan 15 level. Bisa dimainkan offline, terpasang sebagai PWA." />
+  <meta name="theme-color" content="#0b1026" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./js/lib/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- HUD -->
+  <header id="hud">
+    <div class="hud-id">
+      <span id="level-num">Level 1</span>
+      <span id="level-name">—</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Langkah</div><div class="v" id="stat-moves">0</div></div>
+      <div class="stat"><div class="k">Dorong</div><div class="v" id="stat-pushes">0</div></div>
+      <div class="stat progress"><div class="k">Tujuan</div><div class="v" id="stat-progress">0/0</div></div>
+    </div>
+    <div class="hud-actions">
+      <button class="icon-btn" id="btn-undo" title="Batalkan (U)">↶</button>
+      <button class="icon-btn" id="btn-restart" title="Ulangi level (R)">⟳</button>
+      <button class="icon-btn" id="btn-menu" title="Menu (Esc)">☰</button>
+    </div>
+  </header>
+
+  <div id="hint"></div>
+
+  <!-- Touch controls -->
+  <nav id="pad" aria-label="Kontrol arah">
+    <button class="pad-up" data-dir="up" aria-label="Atas">▲</button>
+    <button class="pad-left" data-dir="left" aria-label="Kiri">◀</button>
+    <button class="pad-right" data-dir="right" aria-label="Kanan">▶</button>
+    <button class="pad-down" data-dir="down" aria-label="Bawah">▼</button>
+  </nav>
+
+  <!-- Menu / level select -->
+  <div class="overlay" id="menu">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">📦</div>
+        <div>
+          <h1>Sokoban <span class="accent">3D</span></h1>
+        </div>
+      </div>
+      <p class="tagline">Dorong setiap peti ke titik bercahaya. Peti hanya bisa didorong, tidak bisa ditarik, jadi pikirkan langkahmu. 15 gudang menanti.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-play">Main</button>
+      </div>
+
+      <div class="section-label">Pilih Level</div>
+      <div id="level-grid"></div>
+
+      <div class="section-label">Cara Main</div>
+      <p class="howto">
+        <b>Gerak:</b> <span class="keycap">↑ ↓ ← →</span> atau <span class="keycap">W A S D</span>, atau geser layar di ponsel.<br />
+        <b>Batalkan:</b> <span class="keycap">U</span> / <span class="keycap">Z</span> &nbsp; · &nbsp;
+        <b>Ulangi:</b> <span class="keycap">R</span> &nbsp; · &nbsp;
+        <b>Menu:</b> <span class="keycap">Esc</span><br />
+        <b>Putar kamera:</b> seret dengan tetikus atau dua jari · <b>Zoom:</b> scroll / cubit.
+      </p>
+      <button class="link-btn" id="btn-reset-progress">Atur ulang progres</button>
+    </div>
+  </div>
+
+  <!-- Win -->
+  <div class="overlay" id="win">
+    <div class="card">
+      <div class="win-emoji">🎉</div>
+      <div id="win-title">Level selesai</div>
+      <div id="win-sub">—</div>
+      <div class="win-stats">
+        <div><div class="v" id="win-moves">0</div><div class="k">Langkah</div></div>
+        <div><div class="v" id="win-pushes">0</div><div class="k">Dorong</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-next">Level berikutnya</button>
+        <button class="btn btn-ghost" id="btn-replay">Ulangi</button>
+        <button class="btn btn-ghost" id="btn-win-menu">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

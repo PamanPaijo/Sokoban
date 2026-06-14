@@ -1,0 +1,18 @@
+{
+  "name": "Sokoban 3D — Gudang Senja",
+  "short_name": "Sokoban 3D",
+  "description": "Teka-teki Sokoban 3D dengan 15 level, dapat dimainkan offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1026",
+  "theme_color": "#0b1026",
+  "lang": "id",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
